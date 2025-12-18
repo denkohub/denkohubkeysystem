@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>DenkoHub | Key System</title>
+    <style>
+        body { background: #121212; color: white; font-family: 'Segoe UI', sans-serif; text-align: center; padding-top: 100px; }
+        .container { background: #1e1e1e; padding: 30px; border-radius: 15px; display: inline-block; box-shadow: 0 0 20px rgba(0,0,0,0.5); }
+        h1 { color: #0096ff; }
+        input { padding: 12px; width: 280px; border-radius: 5px; border: 1px solid #333; background: #252525; color: white; margin-bottom: 20px; outline: none; }
+        button { padding: 12px 25px; background: #0096ff; color: white; border: none; cursor: pointer; border-radius: 5px; font-weight: bold; transition: 0.3s; }
+        button:hover { background: #007acc; transform: scale(1.05); }
+        #keyDisplay { margin-top: 30px; font-size: 22px; color: #00ff88; font-weight: bold; padding: 10px; border: 1px dashed #00ff88; display: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>DenkoHub Key Generator</h1>
+        <p>Füge hier deine HWID aus dem Roblox-Skript ein:</p>
+        <input type="text" id="hwidInput" placeholder="Deine HWID hier eintragen..."><br>
+        <button onclick="generateKey()">KEY GENERIEREN</button>
+        <div id="keyDisplay" id="result"></div>
+    </div>
+
+    <script>
+        function generateKey() {
+            let hwid = document.getElementById('hwidInput').value.trim();
+            if(hwid.length < 5) {
+                alert("Bitte gib eine gültige HWID aus dem Skript ein!");
+                return;
+            }
+            
+            let date = new Date();
+            // Generiert Tag und Monat (z.B. 1912 für 19. Dezember)
+            let day = ("0" + date.getDate()).slice(-2);
+            let month = ("0" + (date.getMonth() + 1)).slice(-2);
+            let dateString = day + month;
+            
+            // Logik: DENKO- + erste 5 Zeichen HWID + Datum
+            let finalKey = "DENKO-" + hwid.substring(0, 5) + "-" + dateString;
+            
+            let display = document.getElementById('keyDisplay');
+            display.innerText = "DEIN KEY: " + finalKey;
+            display.style.display = "block";
+        }
+    </script>
+</body>
+</html>
